@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Retail Demand Forecasting & Inventory Optimization
 
 An end-to-end time-series ML project forecasting daily sales for each store-item pair and translating demand forecasts into reorder recommendations.
@@ -61,3 +62,7 @@ python src/eda.py
 ```
 This prints data quality summaries and creates daily, monthly and weekday charts in `reports/`.
 `analysis.sql` contains example business queries. Load `train.csv` into a SQL table named `sales` (or adapt the date functions to your database) before running them.
+=======
+# AI-Demand-Forecasting-Inventory-Optimization
+AI-powered retail demand forecasting and inventory optimization using LightGBM and Streamlit.
+>>>>>>> 523c928ff26830d06eabc05e9c17c6c76ac1d470
