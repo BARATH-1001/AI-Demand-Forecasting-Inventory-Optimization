@@ -1,68 +1,167 @@
-<<<<<<< HEAD
-# Retail Demand Forecasting & Inventory Optimization
+# 📦 AI Demand Forecasting & Inventory Optimization
 
-An end-to-end time-series ML project forecasting daily sales for each store-item pair and translating demand forecasts into reorder recommendations.
+An end-to-end machine learning application that forecasts retail product demand and helps businesses make smarter inventory and replenishment decisions.
 
-## Dataset
-Kaggle Store Item Demand Forecasting Challenge: https://www.kaggle.com/competitions/demand-forecasting-kernels-only/data
-Download `train.csv` and place it at `data/raw/train.csv`. Accept Kaggle competition rules before downloading. The dataset is a synthetic competition dataset; disclose this in your portfolio.
+🚀 **Live Demo:** [Retail Demand Planner](https://ai-demand-forecasting-inventory-optimization-2mhcrcksyc6wtqcby.streamlit.app/)
 
-Expected columns: `date, store, item, sales`.
+💻 **GitHub Repository:** [AI Demand Forecasting & Inventory Optimization](https://github.com/BARATH-1001/AI-Demand-Forecasting-Inventory-Optimization)
 
-## Setup (Windows PowerShell)
+---
+
+## 📌 Project Overview
+
+Accurately forecasting product demand is essential for maintaining optimal inventory levels, reducing stockouts, and avoiding excess stock.
+
+This project uses historical retail sales data and a LightGBM machine learning model to forecast future demand for individual stores and products.
+
+The application transforms demand forecasts into practical inventory recommendations, helping users estimate expected sales, monitor stock levels, and plan replenishment.
+
+## 🎯 Project Objectives
+
+- Forecast future retail product demand.
+- Analyze historical sales patterns across stores and products.
+- Estimate inventory requirements during supplier lead time.
+- Calculate reorder points and suggested order quantities.
+- Support data-driven inventory planning through an interactive dashboard.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Data processing and machine learning |
+| LightGBM | Demand forecasting model |
+| Pandas | Data manipulation and analysis |
+| Plotly | Interactive visualizations |
+| Streamlit | Interactive web application |
+| SQL | Retail data analysis |
+| Git & GitHub | Version control and project hosting |
+
+## 📊 Model Performance
+
+The model was evaluated using **4 consecutive, non-overlapping 28-day rolling validation periods**, covering 56,000 store-product-day observations.
+
+| Evaluation Metric | Result |
+|---|---:|
+| Forecast accuracy estimate | **89.30%** |
+| WAPE | 10.70% |
+| MAE | 5.98 units |
+| RMSE | 7.75 units |
+| sMAPE | 12.32% |
+| Seasonal naive baseline WAPE | 18.02% |
+| Baseline error reduction | **40.64%** |
+
+The model reduced weighted forecast error by approximately 40.64% compared with the 7-day seasonal naive baseline.
+
+*Note: Forecast accuracy estimate is calculated as 100 − WAPE. It is not classification accuracy.*
+
+## ✨ Key Features
+
+- **Demand Forecasting:** Predict future sales for selected stores and products.
+- **Inventory Planning:** Estimate expected demand during supplier delivery time.
+- **Reorder Point:** Identify the stock level at which replenishment should be considered.
+- **Suggested Order Quantity:** Recommend how many units to order based on forecast demand and current stock.
+- **Model Performance Dashboard:** View forecast evaluation metrics and baseline comparison.
+- **Actual vs. Predicted Analysis:** Compare model predictions with observed sales.
+- **Business Insights:** Explore store and product demand patterns.
+- **Interactive Dashboard:** Adjust store, product, forecast horizon, supplier lead time, and current inventory.
+- **Downloadable Reports:** Export inventory recommendations and validation results.
+
+## 🧠 Machine Learning Workflow
+
+1. Load and inspect historical retail sales data.
+2. Perform exploratory data analysis and visualize sales trends.
+3. Prepare time-based features for demand forecasting.
+4. Train a LightGBM regression model.
+5. Evaluate the model using rolling time-series validation.
+6. Compare performance against a seasonal naive baseline.
+7. Train the final model using historical data.
+8. Generate forecasts and inventory recommendations through Streamlit.
+
+## 📁 Project Structure
+
+```text
+AI-Demand-Forecasting-Inventory-Optimization/
+│
+├── app.py
+├── analysis.sql
+├── requirements.txt
+├── README.md
+│
+├── models/
+│   ├── demand_model.joblib
+│   ├── history.csv
+│   └── model_info.json
+│
+├── reports/
+│   ├── rolling_metrics.json
+│   ├── rolling_validation_metrics.csv
+│   ├── rolling_validation_predictions.csv
+│   └── EDA reports and visualizations
+│
+└── src/
+    ├── eda.py
+    ├── forecasting.py
+    └── train.py
+```
+
+## 🚀 Run Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/BARATH-1001/AI-Demand-Forecasting-Inventory-Optimization.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd AI-Demand-Forecasting-Inventory-Optimization
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
 ```powershell
-cd retail-demand-forecasting
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+.venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-## Train, validate, and save model
-```powershell
-python src/train.py
-```
-This performs a chronological 28-day holdout, forecasts recursively, compares against a 7-day seasonal-naive baseline, saves metrics and predictions under `reports/`, and refits the final LightGBM model on all historical data.
+### 5. Launch the application
 
-## Launch app
-```powershell
+```bash
 streamlit run app.py
 ```
 
-## Model design
-- Global LightGBM regressor across all store-item series.
-- Calendar features: weekday, month, day, week number, weekend, year.
-- Lag features: 1, 7, 14, 28 days.
-- Rolling mean: 7 and 28 days; rolling standard deviation: 7 days. All rolling features are shifted to exclude the target day.
-- Recursive multi-step forecasting: each predicted day is appended to the series to construct future lag features.
-- Metrics: MAE, RMSE, WAPE, sMAPE; benchmarked against same-weekday seasonal naive.
+The dashboard will open in your browser.
 
-## Inventory assumptions
-The app estimates lead-time demand from the forecast and safety stock as `z × recent_daily_sales_std × sqrt(lead_time)`. Reorder point = lead-time demand + safety stock. Suggested order = max(0, reorder point − current stock). This is a simplified policy; a production system should include supplier lead-time variability, in-transit stock, minimum order quantities, shelf capacity, service-level calibration and forecast intervals.
+## 📈 Business Impact
 
-## Important evaluation note
-The validation window is the final 28 days. It is forecast recursively from the preceding history; it is not randomly split. Do not tune features or hyperparameters on the final test window repeatedly. For stronger evidence, extend this project with rolling-origin backtesting across multiple cutoffs.
+This project demonstrates how machine learning can support retail operations by:
 
-## Folder structure
-```text
-retail-demand-forecasting/
-├── app.py
-├── requirements.txt
-├── README.md
-├── data/raw/train.csv       # download separately
-├── src/forecasting.py
-├── src/train.py
-├── models/                  # created after training
-└── reports/                 # validation outputs
-```
+- Improving demand visibility.
+- Supporting timely inventory replenishment.
+- Helping reduce potential stockouts.
+- Identifying products with higher or lower demand.
+- Supporting more informed inventory decisions.
 
-## EDA and SQL
-```powershell
-python src/eda.py
-```
-This prints data quality summaries and creates daily, monthly and weekday charts in `reports/`.
-`analysis.sql` contains example business queries. Load `train.csv` into a SQL table named `sales` (or adapt the date functions to your database) before running them.
-=======
-# AI-Demand-Forecasting-Inventory-Optimization
-AI-powered retail demand forecasting and inventory optimization using LightGBM and Streamlit.
->>>>>>> 523c928ff26830d06eabc05e9c17c6c76ac1d470
+## 👨‍💻 Author
+
+**Barath Kumar**
+
+Aspiring Data Analyst | Machine Learning Enthusiast
+
+- GitHub: [BARATH-1001](https://github.com/BARATH-1001)
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
