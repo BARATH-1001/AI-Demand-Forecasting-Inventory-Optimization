@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.streamlit/secrets.toml
+data/raw/*.csv
+reports/*
+!reports/rolling_metrics.json
+!reports/rolling_validation_metrics.csv
+!reports/rolling_validation_predictions.csv
